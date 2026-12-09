@@ -20,6 +20,11 @@ CMakeUserPresets.json
 
 ~$*
 *.tmp
+
+files/*.bin
+files/odd.txt
+files/even.txt
+trace.log
 .DS_Store
 Thumbs.db
 
