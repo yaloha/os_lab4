@@ -25,7 +25,7 @@ if(NOT MSVC AND CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_link_options(-fsanitize=address,undefined)
 endif()
 
-add_library(common STATIC src/common.c)
+add_library(common STATIC src/common.c src/region.c)
 target_include_directories(common PUBLIC include)
 target_link_libraries(common PUBLIC Threads::Threads)
 if(UNIX AND NOT APPLE)
@@ -38,4 +38,6 @@ function(add_lab_executable target_name)
 endfunction()
 
 add_lab_executable(main src/main.c)
+add_lab_executable(parent src/parent.c)
+add_lab_executable(child src/child.c)
 
